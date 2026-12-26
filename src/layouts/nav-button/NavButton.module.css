@@ -1,0 +1,16 @@
+.nav-button {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    transform: scale(0.8);
+    color: white;
+    background-color: var(--secondary-color);
+    border: none;
+}
+
+.nav-button-active {
+    background-color: var(--primary-color);
+}
+
+.nav-button:hover {
+    background-color: var(--primary-color);
+}

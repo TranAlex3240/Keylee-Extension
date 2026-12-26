@@ -1,0 +1,15 @@
+body {
+    width: 500px;
+    height: 500px;
+    margin: 0px;
+}
+
+#root {
+    width: 100%;
+    height: 100%;
+}
+
+:root {
+    --primary-color: #0A1313;
+    --secondary-color: #080F0F;
+}
