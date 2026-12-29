@@ -28,7 +28,7 @@ function LoginForm() {
             </div>
             <div className={styles["login-field"]}>
                 <label className={styles["login-label"]}>Master Password</label>
-                <input className={styles["login-input"]} name="masterPassword" type="text" onChange={updateCredentials}></input>
+                <input className={styles["login-input"]} name="masterPassword" type="password" onChange={updateCredentials}></input>
             </div>
             <button className={styles["login-button"]} type="submit">Login</button>
         </form>

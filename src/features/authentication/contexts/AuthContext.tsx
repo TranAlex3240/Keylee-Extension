@@ -26,6 +26,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
                     "masterPassword": masterPassword
                 }
             });
+            console.log(response);
             switch (response.status) {
                 case StatusCodes.OK: navigate("/"); break;
                 case StatusCodes.UNAUTHORIZED: navigate("/login"); break;
@@ -53,7 +54,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
 
     async function status(): Promise<StatusCodes> {
         try {
-             const response: Response = await chrome.runtime.sendMessage({
+             const response = await chrome.runtime.sendMessage({
                 "method": "GET",
                 "url": `${import.meta.env.VITE_APP_SERVER}/auth/status`
              });

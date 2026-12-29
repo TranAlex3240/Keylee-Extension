@@ -1,0 +1,55 @@
+.card {
+    width: 47%;
+    height: 50px;
+    color: white;
+    background-color: var(--secondary-color);
+    padding: 1%;
+}
+
+.card-header {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+}
+
+.card-utils {
+    width: 40%;
+    display: flex;
+    flex-direction: row-reverse;
+}
+
+.button {
+    transform: scale(0.8);
+    background: none;
+    color: white;
+    border: none;
+}
+
+
+.key-name {
+    width: 60%;
+    font-weight: bold;
+    font-size: 1.25em;
+    margin-bottom: 2%;
+}
+
+.field {
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+}
+
+.label {
+    width: 30%;
+}
+
+.hidden {
+    width: 70%;
+    background-color: #1b1717;
+    color: transparent;
+}
+
+.hidden:hover {
+    background-color: transparent;
+    color: white;
+}

@@ -60,6 +60,21 @@ const handlers = {
   PATCH: (req) => patchRequest(req.url, req.payload),
 };
 
+async function serializeResponse(response) {
+  const body = await response.text(); 
+
+  return {
+    ok: response.ok,
+    status: response.status,
+    statusText: response.statusText,
+    url: response.url,
+    redirected: response.redirected,
+    type: response.type,
+    headers: Object.fromEntries(response.headers.entries()),
+    body 
+  };
+}
+
 chrome.runtime.onMessage.addListener(async (request, sender, sendResponse) => {
 	const handler = handlers[request.method];
 	if (!handler) {
@@ -69,9 +84,11 @@ chrome.runtime.onMessage.addListener(async (request, sender, sendResponse) => {
 	let response;
 	try {
 		response = await handler(request);
-		sendResponse({"status": response.status});
+		const data = await serializeResponse(response);
+		sendResponse(data);
 	} catch (error) {
-		sendResponse({"status": response.status});
+		console.log(error);
+		return false;
 	}
 	return true;
 });

@@ -1,0 +1,30 @@
+.scrollable-display {
+    width: calc(100%);
+    height: 92vh;
+    display: flex;
+    flex-wrap: wrap;
+    flex-direction: row;
+    align-items: flex-start;
+    align-content: flex-start;
+    overflow-y: auto;
+    background-color: var(--primary-color);
+    padding: 8px;
+    gap: 8px;
+    box-sizing: border-box;
+}
+
+.scrollable-display::-webkit-scrollbar {
+    width: 4px;
+}
+
+
+.scrollable-display::-webkit-scrollbar-track,
+.scrollable-display::-webkit-scrollbar-track-piece,
+.scrollable-display::-webkit-scrollbar-corner {
+    width:4px;
+    background-color: transparent; /* Hides the track and bottom-right corner */
+}
+
+.scrollable-display::-webkit-scrollbar-thumb {
+    background-color: #888;
+}
