@@ -16,7 +16,6 @@ function CardPopupMenu({keyInfo, position, setPosition}: CardPopupMenuProps) {
 
     function removeKey() {
         mutate(keyInfo.id)
-        setPosition(null);
     }
 
     useEffect(() => {

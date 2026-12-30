@@ -16,7 +16,6 @@ function LoginForm() {
 
     function submit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
-        console.log(credentials);
         authContext?.login(credentials.email, credentials.masterPassword);
     }
 

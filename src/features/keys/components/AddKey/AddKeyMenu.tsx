@@ -1,22 +1,33 @@
-import { useEffect, useRef, useState, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useRef, useState, type SubmitEvent, type ChangeEvent, type Dispatch, type SetStateAction } from "react";
+import { encrypt } from "../../../../utilities/encryption";
 import styles from "./AddKeyMenu.module.css"
+import useCreateKey from "../../api/useCreateKey";
 
 interface AddKeyMenuProps {
     setMenuOpen: Dispatch<SetStateAction<boolean>>;
-
 }
 
 function AddKeyMenu({setMenuOpen}: AddKeyMenuProps) {
-    const [credentials, setCredentials] = useState({"website": "", "email": "", "password": ""});
+    const [form, setForm] = useState({"websiteName": "", "username": "", "password": ""});
     const addMenuRef = useRef<HTMLFormElement | null>(null);
+    const { mutate } = useCreateKey();
 
     function updateCredentials(event: ChangeEvent<HTMLInputElement>) {
         const { name, value } = event.currentTarget;
-        setCredentials({...credentials, [name]: value});
+        setForm({...form, [name]: value});
     }
 
-    function createKey() {
-        
+    async function createKey(event: SubmitEvent<HTMLFormElement>) {
+        event.preventDefault();
+        const { vaultKey } = await chrome.storage.local.get("vaultKey");
+        const serializedVK: Uint8Array<ArrayBuffer> = Uint8Array.fromBase64(vaultKey as string);
+        const encryptedForm = {
+            "websiteName": await encrypt(form.websiteName, serializedVK),
+            "username" : await encrypt(form.username, serializedVK),
+            "password" : await encrypt(form.password, serializedVK)
+        }
+        mutate(encryptedForm);
+        setMenuOpen(false);
     }
 
     useEffect(() => {
@@ -38,7 +49,7 @@ function AddKeyMenu({setMenuOpen}: AddKeyMenuProps) {
             <form ref={addMenuRef} className={styles["form"]} onSubmit={createKey}>
                 <div>
                     <label className={styles["label"]}>Website</label>
-                    <input className={styles["input"]} name="website" type="text" onChange={updateCredentials}></input>
+                    <input className={styles["input"]} name="websiteName" type="text" onChange={updateCredentials}></input>
                 </div>
                 <div>
                     <label className={styles["label"]}>Username</label>

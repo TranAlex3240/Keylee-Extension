@@ -8,7 +8,9 @@ export interface Key {
 }
 
 export interface KeyForm {
-    
+    websiteName: string;
+    username: string;
+    password: string;
 }
 
 export interface PopupPosition {

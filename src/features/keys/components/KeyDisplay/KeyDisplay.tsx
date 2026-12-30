@@ -18,6 +18,8 @@ function KeyDisplay() {
 
     const keys : Key[] = JSON.parse(data.body);
 
+    console.log(keys);
+
     return (
         <div className={styles["scrollable-display"]}>
             {keys.map((key: Key) => <KeyCard keyInfo={key}/>)}
