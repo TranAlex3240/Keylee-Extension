@@ -1,12 +1,12 @@
-import { useState, useContext } from "react";
+import { useState } from "react";
 import type { ChangeEvent, SubmitEvent } from "react";
 
-import { AuthContext } from "../contexts/AuthContext";
+import useAuth from "../../hooks/useAuth";
 
 import styles from "./LoginForm.module.css";
 
 function LoginForm() {
-    const authContext = useContext(AuthContext);
+    const auth = useAuth();
     const [credentials, setCredentials] = useState({"email": "", "masterPassword": ""});
     
     function updateCredentials(event: ChangeEvent<HTMLInputElement>) {
@@ -14,9 +14,9 @@ function LoginForm() {
         setCredentials({...credentials, [name]: value});
     }
 
-    function submit(event: SubmitEvent<HTMLFormElement>) {
+    async function submit(event: SubmitEvent<HTMLFormElement>) {
         event.preventDefault();
-        authContext?.login(credentials.email, credentials.masterPassword);
+        await auth.login(credentials.email, credentials.masterPassword);
     }
 
     return (

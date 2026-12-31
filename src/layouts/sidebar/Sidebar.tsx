@@ -1,5 +1,5 @@
 import NavButton from "../nav-button/NavButton";
-import LogoutButton from "../../features/authentication/components/LogoutButton";
+import LogoutButton from "../../features/authentication/components/LogoutButton/LogoutButton";
 import { HiHome, HiKey, HiDocumentText, HiCog } from "react-icons/hi";
 
 import styles from "./Sidebar.module.css";

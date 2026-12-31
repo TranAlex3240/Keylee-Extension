@@ -1,21 +1,16 @@
-import { useEffect, useState, useContext } from "react";
+import { useEffect, useState } from "react";
 import { Outlet, Navigate } from "react-router-dom";
-import { AuthContext } from "../contexts/AuthContext";
 import { StatusCodes } from "http-status-codes";
+import useAuth from "../hooks/useAuth";
 
 function ProtectedRoutes() {
-    const authContext = useContext(AuthContext);
+    const auth = useAuth();
     const[authenticated, setAuthenticated] = useState<boolean | null>(null);
-
-    if (!authContext) {
-        return <></>;
-    }
 
     useEffect(() => {
         const authenticateUser = async () => {
-            const status: StatusCodes = await authContext.status();
-            console.log(status);
-            switch(status) {
+            const response: Response = await auth.status();
+            switch(response.status) {
                 case StatusCodes.OK: setAuthenticated(true); break;
                 case StatusCodes.UNAUTHORIZED: setAuthenticated(false); break;
             }

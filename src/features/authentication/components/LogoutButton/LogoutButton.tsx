@@ -1,20 +1,15 @@
-import { AuthContext } from "../contexts/AuthContext";
+import useAuth from "../../hooks/useAuth";
 
 import styles from "./LogoutButton.module.css";
-import { useContext } from "react";
 
 import { HiLogout } from "react-icons/hi";
 
 function LogoutButton() {
-    const authContext = useContext(AuthContext);
-
-    if (!authContext) {
-        return <></>;
-    }
+    const auth = useAuth();
 
     async function handleLogout() {
         console.log("logging out");
-        await authContext?.logout();
+        await auth.logout();
     }
 
     return (
